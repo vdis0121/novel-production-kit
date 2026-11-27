@@ -1,0 +1,13 @@
+__pycache__/
+.DS_Store
+*.pdf
+*.docx
+*.pptx
+*.clip
+*.png
+*.jpg
+*.jpeg
+*.webp
+*_電子書籍.html
+05_manuscript/chapters/
+05_manuscript/build/

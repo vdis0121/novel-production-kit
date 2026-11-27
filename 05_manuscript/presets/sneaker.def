@@ -1,0 +1,63 @@
+%% presets/sneaker.def ― 角川スニーカー文庫の版面
+%%
+%% ★ 自動生成: layout/sneaker.ini を python3 layout/make_preset.py で変換したもの。
+%%   数値を直したい時はこのファイルではなく layout/sneaker.ini を直して作り直す。
+%%
+%%   用紙        105 × 148 mm
+%%   字詰め      40 字 × 16 行（字送り 8.29 pt／行送り 13.6 pt）
+%%   余白        天 17 mm／のど 14 mm（小口 10 mm・地 14 mm は参考値）
+%%   ぶら下げ    する（行末の。、を41字目に出す）
+\def\novel@jlreqopts{%
+  tate,book,twoside,openany,
+  paper={105mm,148mm},
+  fontsize=8.29pt,jafontsize=8.29pt,
+  line_length=40zw,number_of_lines=16,baselineskip=13.6pt,
+  head_space=17mm,gutter=14mm,
+  headfoot_verticalposition=8mm}
+\def\novel@hangdefault{1}
+
+%% 版面の数値（確認用の枠描画で使う）
+\def\novel@paperW{105mm}\def\novel@paperH{148mm}
+\def\novel@head{17mm}\def\novel@gutter{14mm}
+\def\novel@zw{8.29pt}\def\novel@lineskip{13.6pt}
+\def\novel@chars{40}\def\novel@lines{16}
+
+%% 柱とノンブル（\LoadClass の後で実行される）
+%%   偶数ページ: 小口側の天に「作品タイトル」、小口側の地にノンブル
+%%   奇数ページ: 小口側の天に「章題」、小口側の地にノンブル
+%%   章の始まりのページ・扉・挿絵ページは柱もノンブルも出さない（隠しノンブル）
+\def\novel@afterclass{%
+  \NewPageStyle{novel}{yoko,
+    running_head_font=\tiny,
+    nombre_font=\scriptsize,
+    running_head_position=top-fore-edge,
+    nombre_position=bottom-fore-edge,
+    odd_running_head=_chapter,
+    even_running_head={\BookTitle},
+    mark_format={_chapter={##1}}}%
+  \NewPageStyle{novelnohead}{yoko,nombre_font=\scriptsize,nombre_position=bottom-fore-edge}%
+  \pagestyle{novel}%
+  \ModifyHeading{chapter}{pagestyle=empty}%
+  \jlreqsetup{frontmatter_pagination={arabic,continuous},frontmatter_pagebreak=,mainmatter_pagebreak=,backmatter_pagebreak=clearpage}%
+}
+
+%% 確認用の枠: 版面（灰色の枠）と 40字×16行 の升目
+\def\novel@drawframe{%
+  \pgfmathsetlengthmacro\novel@blockW{(\novel@lines-1)*\novel@lineskip+\novel@zw}%
+  \pgfmathsetlengthmacro\novel@blockH{\novel@chars*\novel@zw}%
+  \ifodd\c@page
+    \pgfmathsetlengthmacro\novel@xR{\novel@paperW-\novel@gutter}%
+  \else
+    \pgfmathsetlengthmacro\novel@xR{\novel@gutter+\novel@blockW}%
+  \fi
+  \begin{scope}[shift={(current page.north west)},yscale=-1]
+    \foreach \i in {1,...,\novel@lines}{%
+      \pgfmathsetlengthmacro\novel@x{\novel@xR-(\i-1)*\novel@lineskip}%
+      \draw[cyan!35,line width=.15pt,step=\novel@zw]
+        (\novel@x-\novel@zw,\novel@head) rectangle (\novel@x,\novel@head+\novel@blockH);
+      \foreach \j in {1,...,\novel@chars}{%
+        \draw[cyan!20,line width=.1pt]
+          (\novel@x-\novel@zw,\novel@head+\j*\novel@zw)--(\novel@x,\novel@head+\j*\novel@zw);}%
+    }
+    \draw[red!60,line width=.3pt](\novel@xR-\novel@blockW,\novel@head) rectangle (\novel@xR,\novel@head+\novel@blockH);
+  \end{scope}}

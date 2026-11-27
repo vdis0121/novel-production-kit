@@ -1,0 +1,35 @@
+%% presets/a4submit.def ― 新人賞・公募の応募用原稿
+%%
+%% 多くの公募で指定される「A4用紙・横置き・縦書き・40字×30行」に合わせた版面。
+%% 応募要項で字数・行数・用紙の向きが違う場合は、ここの数値を書き換える。
+%%   1ページ 1,200 字（400字詰め原稿用紙 3 枚分）
+\def\novel@jlreqopts{%
+  tate,book,oneside,openany,
+  paper={297mm,210mm},
+  fontsize=10.5pt,jafontsize=10.5pt,
+  line_length=40zw,number_of_lines=30,baselineskip=18pt,
+  headfoot_verticalposition=8mm}
+
+\def\novel@paperW{297mm}\def\novel@paperH{210mm}
+\def\novel@zw{10.5pt}\def\novel@lineskip{18pt}
+\def\novel@chars{40}\def\novel@lines{30}
+
+%% ノンブルは下中央（応募原稿では通し番号が必須のことが多い）
+\def\novel@afterclass{%
+  \NewPageStyle{novel}{yoko,nombre_font=\small,nombre_position=bottom-center,
+    nombre={\thepage}}%
+  \pagestyle{novel}%
+  \ModifyHeading{chapter}{pagestyle=novel,pagebreak=nariyuki}%
+  % 応募原稿には挿絵を入れない
+  \renewcommand\illustpage[2][]{}%
+}
+
+%% 確認用の枠（版面は用紙の中央に置かれる）
+\def\novel@drawframe{%
+  \pgfmathsetlengthmacro\novel@blockW{(\novel@lines-1)*\novel@lineskip+\novel@zw}%
+  \pgfmathsetlengthmacro\novel@blockH{\novel@chars*\novel@zw}%
+  \pgfmathsetlengthmacro\novel@xR{(\novel@paperW+\novel@blockW)/2}%
+  \pgfmathsetlengthmacro\novel@top{(\novel@paperH-\novel@blockH)/2}%
+  \begin{scope}[shift={(current page.north west)},yscale=-1]
+    \draw[red!60,line width=.3pt](\novel@xR-\novel@blockW,\novel@top) rectangle (\novel@xR,\novel@top+\novel@blockH);
+  \end{scope}}

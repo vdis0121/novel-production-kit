@@ -1,0 +1,13 @@
+%% config/layout.tex ― 本作の組版調整（Word版 ver4 の見開きプレビューに合わせる）
+%%   テンプレの novelbook.cls / presets は触らず、本作だけの違いをここに集める。
+\makeatletter
+%% 見出し（プロローグ・１〜５・エピローグ・あとがき）
+%%   Word版 ver4 と同じく「太字1行＋空き1行」。\chapter（6行取り・改ページ）は使わない。
+\newcommand\bookhead[1]{\par\bookentry{#1}{\noindent\bfseries #1\par}\vspace{\baselineskip}}
+%% 本物の空き行（ページの頭・末尾でも消えない）
+\newcommand\blankline{\par\noindent\null\par}
+\newcommand\blanklines[1]{\foreach\i in {1,...,#1}{\blankline}}
+%% ノンブル: Word版 ver4 は「柱なし・ノンブルは小口側の天」。挿絵ページは \illustpage が隠す。
+\NewPageStyle{akagami}{yoko,nombre_font=\footnotesize,nombre_position=top-fore-edge}
+\pagestyle{akagami}
+\makeatother
